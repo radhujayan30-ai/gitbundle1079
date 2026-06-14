@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jishnu Dev | Cyberforensics</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;600;700;800&display=swapfamily=Galliahttps://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;600;700;800&display=swapdisplay=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cyan:    #c084fc;
+      --blue:    #0f0a1e;
+      --midblue: #1a0f2e;
+      --glass:   rgba(192, 132, 252, 0.07);
+      --border:  rgba(192, 132, 252, 0.25);
+      --text:    #c8dde8;
+      --dim:     #607080;
+    }
+
+    body {
+      font-family: 'Gallia', serif;
+      color: var(--text);
+      background-color: var(--blue);
+      background-image:
+        /* glowing grid */
+        linear-gradient(rgba(139,92,246,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139,92,246,.04) 1px, transparent 1px),
+        /* depth gradient */
+        radial-gradient(ellipse 80% 60% at 50% 0%, #1a0a2e 0%, #0f0a1e 60%, #090614 100%);
+      background-size: 48px 48px, 48px 48px, 100% 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,.08) 2px,
+        rgba(0,0,0,.08) 4px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 5%;
+      background: rgba(9, 6, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 1.1rem;
+      color: var(--cyan);
+      letter-spacing: 2px;
+    }
+
+    .logo span { color: var(--text); }
+
+    nav ul { list-style: none; display: flex; gap: 32px; }
+    nav ul a {
+      text-decoration: none;
+      color: var(--dim);
+      font-size: .95rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    nav ul a:hover { color: var(--cyan); }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 92vh;
+      padding: 60px 5%;
+    }
+
+    /* Glowing orb behind name */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(192,132,252,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: .85rem;
+      letter-spacing: 4px;
+      color: var(--cyan);
+      margin-bottom: 18px;
+      opacity: .8;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -1px;
+      color: #e8f4ff;
+      text-transform: uppercase;
+    }
+
+    .hero h1 .accent {
+      color: var(--cyan);
+      text-shadow: 0 0 24px rgba(192,132,252,.55);
+    }
+
+    .hero-sub {
+      margin-top: 20px;
+      font-family: 'DM Mono', monospace;
+      font-size: 1rem;
+      color: var(--dim);
+      letter-spacing: 2px;
+    }
+
+    .hero-sub span { color: var(--cyan); }
+
+    .cta-row {
+      margin-top: 44px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 14px 34px;
+      border-radius: 4px;
+      font-family: 'Gallia', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all .22s;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: var(--blue);
+      border: 2px solid var(--cyan);
+    }
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--cyan);
+      box-shadow: 0 0 20px rgba(0,245,212,.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cyan);
+      border: 2px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 16px rgba(192,132,252,.2);
+    }
+
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 90px 5%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .75rem;
+      letter-spacing: 5px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #e8f4ff;
+      margin-bottom: 48px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .about-text p strong { color: var(--cyan); font-weight: 600; }
+
+    .stat-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .stat {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 2rem;
+      color: var(--cyan);
+      display: block;
+    }
+
+    .stat-desc {
+      font-size: .85rem;
+      color: var(--dim);
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    #skills { background: rgba(0,0,0,.15); border-radius: 16px; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 24px;
+      transition: border-color .2s, transform .2s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(192,132,252,.1);
+    }
+
+    .skill-icon {
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .skill-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #e8f4ff;
+      margin-bottom: 8px;
+      letter-spacing: .5px;
+    }
+
+    .skill-card p {
+      font-size: .9rem;
+      color: var(--dim);
+      line-height: 1.6;
+    }
+
+    .bar-wrap {
+      margin-top: 14px;
+      height: 3px;
+      background: rgba(192,132,252,.12);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--cyan);
+      border-radius: 2px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    .project-card:hover { border-color: var(--cyan); box-shadow: 0 8px 40px rgba(192,132,252,.1); }
+    .project-card:hover::before { opacity: 1; }
+
+    .project-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: 2px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #e8f4ff;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      font-size: .92rem;
+      color: var(--dim);
+      line-height: 1.65;
+    }
+
+    #contact {
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    #contact p {
+      color: var(--dim);
+      font-size: 1.05rem;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .contact-links a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: .9rem;
+      letter-spacing: 1px;
+      font-weight: 600;
+      transition: all .2s;
+    }
+
+    .contact-links a:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 16px rgba(192,132,252,.15);
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 28px 5%;
+      border-top: 1px solid var(--border);
+      font-family: 'DM Mono', monospace;
+      font-size: .78rem;
+      color: var(--dim);
+      letter-spacing: 1.5px;
+    }
+
+    @media (max-width: 700px) {
+      .about-grid { grid-template-columns: 1fr; }
+      nav ul { gap: 18px; }
+      nav ul a { font-size: .8rem; }
+      .hero h1 { font-size: 2.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Jishnu<span>DEV</span></div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <h1>Jishnu<br><span class="accent">Dev</span></h1>
+    <p class="hero-sub">Investigating the <span>digital unknown</span></p>
+    <div class="cta-row">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+  </div>
+
+  <section id="about">
+    <p class="section-label">// 01 — about</p>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Hi, I'm <strong>Jishnu Dev</strong> — a passionate <strong>Cyberforensics student</strong> on a mission to uncover digital evidence and understand the art of cybercrime investigation.
+        </p>
+        <p>
+          I'm building my foundation in <strong>HTML & CSS</strong> alongside my forensics coursework, learning how digital systems work from the inside out — one packet, one log file at a time.
+        </p>
+        <p>
+          When I'm not studying forensics, I enjoy tinkering with web technology and exploring how security and the web intersect.
+        </p>
+      </div>
+      <div class="stat-box">
+        <div class="stat">
+          <span class="stat-num">01</span>
+          <p class="stat-desc">Forensics Stream</p>
+        </div>
+        <div class="stat">
+          <span class="stat-num">HTML</span>
+          <p class="stat-desc">Web Foundation</p>
+        </div>
+        <div class="stat">
+          <span class="stat-num">CSS</span>
+          <p class="stat-desc">Styling Skills</p>
+        </div>
+        <div class="stat">
+          <span class="stat-num">∞</span>
+          <p class="stat-desc">Curiosity Level</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="section-label">// 02 — skills</p>
+    <h2 class="section-title">What I Know</h2>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <span class="skill-icon">🔍</span>
+        <h3>Digital Forensics</h3>
+        <p>Learning evidence acquisition, chain of custody, and basic forensic investigation methodologies.</p>
+        <div class="bar-wrap"><div class="bar-fill" style="width:60%"></div></div>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🌐</span>
+        <h3>HTML</h3>
+        <p>Building structured web pages with semantic HTML5, understanding the backbone of every website.</p>
+        <div class="bar-wrap"><div class="bar-fill" style="width:70%"></div></div>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🎨</span>
+        <h3>CSS</h3>
+        <p>Styling and layouting web pages — from colors and fonts to flexbox and responsive design.</p>
+        <div class="bar-wrap"><div class="bar-fill" style="width:65%"></div></div>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🛡️</span>
+        <h3>Cybersecurity Basics</h3>
+        <p>Fundamentals of network security, common attack vectors, and safe digital practices.</p>
+        <div class="bar-wrap"><div class="bar-fill" style="width:50%"></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projects">
+    <p class="section-label">// 03 — projects</p>
+    <h2 class="section-title">My Work</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <span class="project-tag">HTML · CSS</span>
+        <h3>Personal Portfolio</h3>
+        <p>This very site — designed and built from scratch using pure HTML and CSS with a cyber-forensics aesthetic.</p>
+      </div>
+
+      <div class="project-card">
+        <span class="project-tag">Forensics</span>
+        <h3>Case Study: File Recovery</h3>
+        <p>An academic exercise in recovering deleted files from a sample disk image using forensic tools.</p>
+      </div>
+
+      <div class="project-card">
+        <span class="project-tag">Research</span>
+        <h3>Network Traffic Analysis</h3>
+        <p>Introductory analysis of captured network packets to identify anomalies and potential threats.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">// 04 — contact</p>
+    <h2 class="section-title">Get In Touch</h2>
+    <p>I'm always open to learning opportunities, collaborations,<br>or just a good conversation about forensics and the web.</p>
+    <div class="contact-links">
+      <a href="mailto:jishnu@example.com">📧 Email Me</a>
+      <a href="#">💼 LinkedIn</a>
+      <a href="#">🐙 GitHub</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 Jishnu Dev &nbsp;·&nbsp; Cyberforensics Student &nbsp;·&nbsp; Built with HTML & CSS
+  </footer>
+
+</body>
+</html>
